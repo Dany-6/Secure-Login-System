@@ -1,0 +1,30 @@
+<%- include('layout', { body: `
+<div class="container dashboard-card">
+    <div class="card">
+        <div class="card-header">
+            <h1>Dashboard</h1>
+            <p>Welcome, \${username}!</p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <h3>Security Status</h3>
+            <p style="margin-top: 10px; display: flex; align-items: center;">
+                Two-Factor Authentication: 
+                \${twoFactorEnabled 
+                    ? '<span class="status-badge enabled">Enabled</span>' 
+                    : '<span class="status-badge disabled">Disabled</span>'}
+            </p>
+        </div>
+
+        <div class="action-row">
+            \${!twoFactorEnabled ? \`
+                <a href="/setup-2fa" class="btn" style="flex: 1;">Setup 2FA</a>
+            \` : ''}
+            
+            <form action="/logout" method="POST" style="flex: 1;">
+                <button type="submit" class="btn btn-danger">Log Out</button>
+            </form>
+        </div>
+    </div>
+</div>
+` }) %>

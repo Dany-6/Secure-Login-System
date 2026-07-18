@@ -1,0 +1,33 @@
+<%- include('layout', { body: `
+<div class="container">
+    <div class="card" style="text-align: center;">
+        <div class="card-header">
+            <h1>Setup 2FA</h1>
+            <p>Enhance your account security</p>
+        </div>
+
+        ${error ? \`<div class="alert alert-error">\${error}</div>\` : ''}
+
+        <p style="margin-bottom: 20px; font-size: 0.95rem; color: var(--text-secondary);">
+            Scan the QR code below with your authenticator app (e.g., Google Authenticator, Authy).
+        </p>
+
+        <div class="qr-container">
+            <img src="\${qrcode}" alt="2FA QR Code">
+        </div>
+
+        <form action="/verify-2fa" method="POST" style="margin-top: 20px;">
+            <div class="form-group" style="text-align: left;">
+                <label for="token">Enter the 6-digit code</label>
+                <input type="text" id="token" name="token" required autocomplete="off" placeholder="000000" pattern="[0-9]{6}" title="6-digit token">
+            </div>
+            
+            <button type="submit" class="btn">Verify and Enable</button>
+        </form>
+
+        <div class="footer-link">
+            <a href="/">Cancel</a>
+        </div>
+    </div>
+</div>
+` }) %>

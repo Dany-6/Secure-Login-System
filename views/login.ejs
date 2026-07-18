@@ -1,0 +1,30 @@
+<%- include('layout', { body: `
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>Welcome Back</h1>
+            <p>Log in to access your dashboard</p>
+        </div>
+        
+        ${error ? \`<div class="alert alert-error">\${error}</div>\` : ''}
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter your username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+            </div>
+            
+            <button type="submit" class="btn">Log In</button>
+        </form>
+
+        <div class="footer-link">
+            Don't have an account? <a href="/register">Register here</a>
+        </div>
+    </div>
+</div>
+` }) %>

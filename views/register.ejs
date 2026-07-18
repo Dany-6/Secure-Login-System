@@ -1,0 +1,30 @@
+<%- include('layout', { body: `
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>Create Account</h1>
+            <p>Join our secure platform today</p>
+        </div>
+        
+        ${error ? \`<div class="alert alert-error">\${error}</div>\` : ''}
+
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autocomplete="off" placeholder="Enter a unique username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Minimum 6 characters">
+            </div>
+            
+            <button type="submit" class="btn">Register</button>
+        </form>
+
+        <div class="footer-link">
+            Already have an account? <a href="/login">Log in here</a>
+        </div>
+    </div>
+</div>
+` }) %>

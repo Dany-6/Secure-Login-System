@@ -1,0 +1,25 @@
+<%- include('layout', { body: `
+<div class="container">
+    <div class="card" style="text-align: center;">
+        <div class="card-header">
+            <h1>Two-Factor Auth</h1>
+            <p>Enter the code from your app</p>
+        </div>
+
+        ${error ? \`<div class="alert alert-error">\${error}</div>\` : ''}
+
+        <form action="/login-2fa" method="POST">
+            <div class="form-group" style="text-align: left;">
+                <label for="token">Authentication Code</label>
+                <input type="text" id="token" name="token" required autocomplete="off" placeholder="000000" pattern="[0-9]{6}" title="6-digit token" autofocus>
+            </div>
+            
+            <button type="submit" class="btn">Verify</button>
+        </form>
+
+        <div class="footer-link">
+            <a href="/login">Cancel</a>
+        </div>
+    </div>
+</div>
+` }) %>
